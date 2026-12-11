@@ -25,6 +25,8 @@
 !md_lj_gpu.cu
 !md_lj_gpu_opt.cu
 !zg_gpu_ultimate.cu
+!langevin_kramers_gpu.cu
+!bench_curand_gpu.cu
 
 # Figure generation scripts
 !make_charts.py
@@ -32,6 +34,7 @@
 !make_cpu_gpu_figure.py
 !make_md_charts.py
 !make_rng_md_breakdown.py
+!make_langevin_chart.py
 
 # Archived benchmark data (CSV)
 !data/
