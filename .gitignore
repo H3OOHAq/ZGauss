@@ -23,9 +23,7 @@
 !zg_data.cu
 !md_lj.cpp
 !md_lj_gpu.cu
-!zg_gpu_opt.cu
 !md_lj_gpu_opt.cu
-!zg_gpu_beat_bm.cu
 !zg_gpu_ultimate.cu
 
 # Figure generation scripts
