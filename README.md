@@ -30,6 +30,8 @@ Both variants keep the exact circular acceptance region and polar transform, and
 - `zg_gpu_double.cu` — Double-precision GPU arithmetic comparison.
 - `zg_data.cu` — Generates histogram, Q–Q, moment-convergence, autocorrelation, and GPU scaling CSVs in `data/`.
 - `md_lj.cpp`, `md_lj_gpu.cu` — Serial CPU and CUDA Langevin-thermostat Lennard-Jones MD benchmarks ($N = 216$ particles, $5 \times 10^4$ production steps).
+- `md_lj_gpu_opt.cu` — Fused persistent-kernel CUDA LJ-MD with shared memory, 4-way parallel force evaluation, and in-situ register RNG.
+- `zg_gpu_opt.cu`, `zg_gpu_beat_bm.cu`, `zg_gpu_ultimate.cu` — GPU kernel-level optimisation benchmarks (single-pass warp compaction, regular 16-gon `ZGauss16`, shared-memory GPU ziggurat, branch-free bit-packed `ZGauss8`, `Xoshiro128++`, and `FP64` comparison).
 
 ### Data & Figure Scripts
 - `data/*.csv` — Archived benchmark and validation outputs used in the paper.
