@@ -1,0 +1,5 @@
+kernel,N,float_ns_per_sample,double_ns_per_sample,ratio,trials
+"Marsaglia (polar)",200000000,0.019670,0.447642,22.758,10
+"Box-Muller",200000000,0.018826,0.479554,25.473,10
+"zgauss (hexagonal polar)",200000000,0.019322,0.496461,25.694,10
+"zgauss8 (octagonal polar)",200000000,0.019235,0.524268,27.257,10

@@ -1,0 +1,71 @@
+# ZGauss: Hexagonal and Octagonal Rejection Variants of the Marsaglia Polar Method
+
+Companion code, benchmark suite, and archived data for:
+
+> **The ZGauss Algorithm: A Hexagonal-Rejection Optimisation of the Marsaglia Polar Method**  
+> Zirui Zeng, Nanjing University
+
+## Overview
+
+The classical Marsaglia polar method samples candidates uniformly in the square $[-1, 1]^2$ and accepts points inside the inscribed unit disk, yielding an acceptance rate of $\pi / 4 \approx 78.5\%$.
+
+- **ZGauss** shrinks the proposal region to a circumscribed regular hexagon (tiled by three congruent rhombi), raising the acceptance rate to $\pi\sqrt{3}/6 \approx 90.7\%$.
+- **ZGauss8** shrinks the proposal region further to a circumscribed regular octagon (four pairs of opposite $45^\circ$ triangular wedges), raising the acceptance rate to $\pi(\sqrt{2}+1)/8 \approx 94.8\%$.
+
+Both variants keep the exact circular acceptance region and polar transform, and are evaluated on CPU and GPU against Marsaglia polar, Box–Muller, Wallace fastnorm, and the Marsaglia–Tsang ziggurat (CPU-only), including a Langevin-thermostat Lennard-Jones molecular-dynamics benchmark.
+
+## Repository Contents
+
+### Standalone Reference Implementations
+- `zgauss_cpu.cpp` — Self-contained CPU reference implementation of **ZGauss** (uses `rand()`; for specification, not timing).
+- `zgauss8_cpu.cpp` — Self-contained CPU reference implementation of **ZGauss8**.
+- `zgauss_gpu.cu` — Self-contained CUDA reference implementation of **ZGauss** (Hybrid Tausworthe PRNG, emits pairs).
+- `zgauss8_gpu.cu` — Self-contained CUDA reference implementation of **ZGauss8** (branch-free 4-way sector mapping).
+
+### Benchmark & Validation Suite
+- `zg_prng.h` — Shared Hybrid Tausworthe PRNG used by both CPU and GPU benchmarks.
+- `ziggurat.h`, `ziggurat_table.h`, `make_ziggurat_tables.py` — 256-band Marsaglia–Tsang ziggurat baseline and table generator.
+- `zg.cpp` — CPU validation and round-robin interleaved microbenchmark ($N = 10^8$, 15 trials).
+- `zg_gpu.cu` — GPU validation, pair-statistics check, and interleaved microbenchmark ($N = 10^{10}$, full-write and checksum-only).
+- `zg_gpu_double.cu` — Double-precision GPU arithmetic comparison.
+- `zg_data.cu` — Generates histogram, Q–Q, moment-convergence, autocorrelation, and GPU scaling CSVs in `data/`.
+- `md_lj.cpp`, `md_lj_gpu.cu` — Serial CPU and CUDA Langevin-thermostat Lennard-Jones MD benchmarks ($N = 216$ particles, $5 \times 10^4$ production steps).
+
+### Data & Figure Scripts
+- `data/*.csv` — Archived benchmark and validation outputs used in the paper.
+- `make_charts.py`, `make_octagon_geometry.py`, `make_cpu_gpu_figure.py`, `make_md_charts.py`, `make_rng_md_breakdown.py` — Pure `matplotlib` + `numpy` scripts (no `scipy` required) that reproduce all paper figures in `figures/`.
+
+## Quick Start
+
+### Reproduce All Paper Figures from Archived Data
+```bash
+python make_charts.py
+python make_octagon_geometry.py
+python make_cpu_gpu_figure.py
+python make_md_charts.py
+python make_rng_md_breakdown.py
+```
+
+### Build Benchmarks (Example Commands)
+
+**CPU (GCC / Linux or MSVC / Windows):**
+```bash
+g++ -O3 -std=c++17 zg.cpp -o zg
+g++ -O3 -std=c++17 md_lj.cpp -o md_lj
+```
+
+**GPU (CUDA / `nvcc`, adjust `-arch` for your GPU):**
+```bash
+nvcc -O3 -use_fast_math -arch=sm_89 zg_gpu.cu -o zg_gpu
+nvcc -O3 -use_fast_math -arch=sm_89 zg_data.cu -o zg_data
+nvcc -O3 -use_fast_math -arch=sm_89 md_lj_gpu.cu -o md_lj_gpu
+```
+
+## Summary of Empirical Findings
+
+- **CPU (Intel i5-10200H, Hybrid Tausworthe PRNG):** Ziggurat (`4.95 ns/call`) and Wallace (`5.54 ns/call`) are roughly $2\times$ faster than all polar-method variants; ZGauss (`11.19 ns/call`) is $8\%$ slower than Marsaglia (`10.34 ns/call`), and ZGauss8 (`14.79 ns/call`) matches Box–Muller (`14.59 ns/call`).
+- **GPU (NVIDIA RTX 4060 Laptop, $N = 10^{10}$, 2400 MHz locked):** All five GPU generators fall within $4\%$ (`0.0186–0.0193 ns/sample`) because full-write kernels are store-bandwidth-bound (~215 GB/s). In checksum-only mode (arithmetic isolated), ZGauss (`0.0131`) and ZGauss8 (`0.0118`) are $15\%$ and $23\%$ cheaper than Marsaglia (`0.0154`), while Box–Muller (`0.0048`) remains the fastest in arithmetic.
+
+## License
+
+MIT License — see [LICENSE](LICENSE).

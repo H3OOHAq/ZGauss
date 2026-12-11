@@ -1,0 +1,13 @@
+tag,kernel,mode,ns_per_sample,min_ns_per_sample,max_ns_per_sample,produced,trials,clock_drift
+fastmath,"Marsaglia (polar) on GPU",full,0.019276,0.019155,0.019519,10000000000,15,1.0039
+fastmath,"Marsaglia (polar) on GPU",checksum,0.015384,0.015306,0.015499,10000000000,15,1.0039
+fastmath,"Box-Muller on GPU",full,0.018566,0.018352,0.018799,10000000000,15,1.0039
+fastmath,"Box-Muller on GPU",checksum,0.004828,0.004721,0.004939,10000000000,15,1.0039
+fastmath,"zgauss (hexagonal polar) on GPU",full,0.019142,0.018994,0.019255,10000000000,15,1.0039
+fastmath,"zgauss (hexagonal polar) on GPU",checksum,0.013148,0.012882,0.013663,10000000000,15,1.0039
+fastmath,"zgauss8 (octagonal polar) on GPU",full,0.019075,0.018969,0.019334,10000000000,15,1.0039
+fastmath,"zgauss8 (octagonal polar) on GPU",checksum,0.011840,0.011773,0.011911,10000000000,15,1.0039
+fastmath,"zgauss8_branch (explicit if/else sign) on GPU",full,0.019221,0.019069,0.019523,10000000000,15,1.0039
+fastmath,"zgauss8_branch (explicit if/else sign) on GPU",checksum,0.011685,0.011630,0.011794,10000000000,15,1.0039
+fastmath,"Wallace (Walsh-Hadamard) on GPU",full,0.018597,0.018415,0.018738,10000793600,15,1.0039
+fastmath,"Wallace (Walsh-Hadamard) on GPU",checksum,0.008543,0.008479,0.008630,10000793600,15,1.0039

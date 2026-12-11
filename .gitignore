@@ -1,0 +1,36 @@
+# Ignore everything by default in this working directory,
+# and explicitly track only the clean source, scripts, and data.
+*
+
+!.gitignore
+!README.md
+!LICENSE
+
+# Reference implementations (Appendix A)
+!zgauss_cpu.cpp
+!zgauss8_cpu.cpp
+!zgauss_gpu.cu
+!zgauss8_gpu.cu
+
+# Core headers & benchmark / MD source code
+!zg_prng.h
+!ziggurat.h
+!ziggurat_table.h
+!make_ziggurat_tables.py
+!zg.cpp
+!zg_gpu.cu
+!zg_gpu_double.cu
+!zg_data.cu
+!md_lj.cpp
+!md_lj_gpu.cu
+
+# Figure generation scripts
+!make_charts.py
+!make_octagon_geometry.py
+!make_cpu_gpu_figure.py
+!make_md_charts.py
+!make_rng_md_breakdown.py
+
+# Archived benchmark data (CSV)
+!data/
+!data/*.csv

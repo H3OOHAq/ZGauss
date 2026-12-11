@@ -1,0 +1,31 @@
+tag,kernel,N,ns_per_sample,trials
+fastmath,"Marsaglia (polar) on GPU",1000000,0.021312,5
+fastmath,"Marsaglia (polar) on GPU",10000000,0.018739,5
+fastmath,"Marsaglia (polar) on GPU",100000000,0.016711,5
+fastmath,"Marsaglia (polar) on GPU",1000000000,0.018920,5
+fastmath,"Marsaglia (polar) on GPU",10000000000,0.019637,5
+fastmath,"Box-Muller on GPU",1000000,0.014176,5
+fastmath,"Box-Muller on GPU",10000000,0.016384,5
+fastmath,"Box-Muller on GPU",100000000,0.017335,5
+fastmath,"Box-Muller on GPU",1000000000,0.018947,5
+fastmath,"Box-Muller on GPU",10000000000,0.018626,5
+fastmath,"zgauss (hexagonal polar) on GPU",1000000,0.019456,5
+fastmath,"zgauss (hexagonal polar) on GPU",10000000,0.016896,5
+fastmath,"zgauss (hexagonal polar) on GPU",100000000,0.022240,5
+fastmath,"zgauss (hexagonal polar) on GPU",1000000000,0.019251,5
+fastmath,"zgauss (hexagonal polar) on GPU",10000000000,0.019266,5
+fastmath,"zgauss8 (octagonal polar) on GPU",1000000,0.021504,5
+fastmath,"zgauss8 (octagonal polar) on GPU",10000000,0.017066,5
+fastmath,"zgauss8 (octagonal polar) on GPU",100000000,0.022252,5
+fastmath,"zgauss8 (octagonal polar) on GPU",1000000000,0.019213,5
+fastmath,"zgauss8 (octagonal polar) on GPU",10000000000,0.019195,5
+fastmath,"zgauss8_branch (explicit if/else sign) on GPU",1000000,0.021504,5
+fastmath,"zgauss8_branch (explicit if/else sign) on GPU",10000000,0.017104,5
+fastmath,"zgauss8_branch (explicit if/else sign) on GPU",100000000,0.016517,5
+fastmath,"zgauss8_branch (explicit if/else sign) on GPU",1000000000,0.019152,5
+fastmath,"zgauss8_branch (explicit if/else sign) on GPU",10000000000,0.019264,5
+fastmath,"Wallace (Walsh-Hadamard) on GPU",1000000,0.090820,5
+fastmath,"Wallace (Walsh-Hadamard) on GPU",10000000,0.017528,5
+fastmath,"Wallace (Walsh-Hadamard) on GPU",100000000,0.021126,5
+fastmath,"Wallace (Walsh-Hadamard) on GPU",1000000000,0.018679,5
+fastmath,"Wallace (Walsh-Hadamard) on GPU",10000000000,0.018655,5
